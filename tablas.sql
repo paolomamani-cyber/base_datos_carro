@@ -55,7 +55,7 @@ CREATE TABLE seguro (
     CONSTRAINT ck_seguro_costo CHECK (costo_diario >= 0)
 );
 
--- 5. VENDEDOR (base original corregida)
+- 5. VENDEDOR (jerarquía interna de supervisión y asignación a sucursal)
 CREATE TABLE vendedor (
     dni VARCHAR(15) NOT NULL,
     nombre VARCHAR(50) NOT NULL,
@@ -68,19 +68,22 @@ CREATE TABLE vendedor (
     sucursal_id INTEGER,
 
     CONSTRAINT pk_vendedor PRIMARY KEY (dni),
+    -- Evita correos corporativos duplicados entre vendedores
     CONSTRAINT uk_vendedor_correo UNIQUE (correo),
+    -- Si se elimina un supervisor, sus subordinados no se borran; pasan a NULL
     CONSTRAINT fk_vendedor_supervisor FOREIGN KEY (supervisor_dni)
         REFERENCES vendedor(dni)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
+    -- Si se cierra una sucursal, se conserva el historial del vendedor con sede NULL
     CONSTRAINT fk_vendedor_sucursal FOREIGN KEY (sucursal_id)
         REFERENCES sucursal(sucursal_id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
+    -- Valida montos no negativos y evita que un vendedor sea su propio jefe
     CONSTRAINT ck_vendedor_salario CHECK (salario >= 0),
     CONSTRAINT ck_vendedor_bono CHECK (bono >= 0),
     CONSTRAINT ck_vendedor_no_autosupervisor CHECK (supervisor_dni IS NULL OR supervisor_dni <> dni)
-);
 
 -- 6. CARRO (base original mejorada)
 CREATE TABLE carro (
@@ -148,15 +151,19 @@ CREATE TABLE solicitud_seguro (
     seguro_id INTEGER NOT NULL,
     subtotal NUMERIC(10,2) NOT NULL,
 
+    -- Impide cobrar el mismo seguro dos veces en una misma solicitud
     CONSTRAINT pk_solicitud_seguro PRIMARY KEY (solicitud_id, seguro_id),
+    -- Si se elimina la solicitud padre, sus seguros contratados se borran en cascada
     CONSTRAINT fk_solseg_solicitud FOREIGN KEY (solicitud_id)
         REFERENCES solicitud(solicitud_id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
+    -- Impide eliminar un seguro del catálogo si ya tiene contratos históricos
     CONSTRAINT fk_solseg_seguro FOREIGN KEY (seguro_id)
         REFERENCES seguro(seguro_id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
+    -- Asegura que el monto cobrado por el seguro nunca sea negativo
     CONSTRAINT ck_solseg_subtotal CHECK (subtotal >= 0)
 );
 
