@@ -1,22 +1,3 @@
-INSERT INTO categoria (categoria_id, nombre, descripcion, tarifa_diaria)
-VALUES
-(1, 'Economico', 'Auto compacto ideal para ciudad', 80.00),
-(2, 'Sedan', 'Auto confortable para viajes y familia', 120.00),
-(3, 'SUV', 'Camioneta amplia todo terreno', 180.00);
-
-INSERT INTO seguro (seguro_id, nombre, cobertura, costo_diario)
-VALUES
-(1, 'Cobertura Total', 'Todo riesgo contra choques y robo', 25.00),
-(2, 'Terceros', 'Responsabilidad civil basica', 12.00);
-
-INSERT INTO sucursal (sucursal_id, nombre, direccion, ciudad, telefono) -- Insert para la tabla sucursal respetando los datos solicitados en la tabla
-VALUES
-(1, 'Sede Cercado', 'Av. Ejercito 105', 'Arequipa', '054214589'),
-(2, 'Sede Cayma', 'Av. Cayma 412', 'Arequipa', '054258963'),
-(3, 'Sede Yanahuara', 'Calle Misti 210', 'Arequipa', '054274125'),
-(4, 'Sede Cerro Colorado', 'Av. Aviacion 850', 'Arequipa', '054312547'),
-(5, 'Sede Bustamante', 'Av. Dolores 320', 'Arequipa', '054425874');
-
 --Updates de los datos ya existentes de la tabla sucrusal usando Where y accediendo directamente desde la llave primaria
 UPDATE sucursal
 SET telefono = '054219999'
@@ -95,6 +76,25 @@ WHERE nombre = 'Elena';
 UPDATE vendedor
 SET fecha_registro = '2025-05-21'
 WHERE dni = '43218765';
+
+INSERT INTO categoria (categoria_id, nombre, descripcion, tarifa_diaria)
+VALUES
+(1, 'Economico', 'Auto compacto ideal para ciudad', 80.00),
+(2, 'Sedan', 'Auto confortable para viajes y familia', 120.00),
+(3, 'SUV', 'Camioneta amplia todo terreno', 180.00);
+
+INSERT INTO seguro (seguro_id, nombre, cobertura, costo_diario)
+VALUES
+(1, 'Cobertura Total', 'Todo riesgo contra choques y robo', 25.00),
+(2, 'Terceros', 'Responsabilidad civil basica', 12.00);
+
+INSERT INTO sucursal (sucursal_id, nombre, direccion, ciudad, telefono) -- Insert para la tabla sucursal respetando los datos solicitados en la tabla
+VALUES
+(1, 'Sede Cercado', 'Av. Ejercito 105', 'Arequipa', '054214589'),
+(2, 'Sede Cayma', 'Av. Cayma 412', 'Arequipa', '054258963'),
+(3, 'Sede Yanahuara', 'Calle Misti 210', 'Arequipa', '054274125'),
+(4, 'Sede Cerro Colorado', 'Av. Aviacion 850', 'Arequipa', '054312547'),
+(5, 'Sede Bustamante', 'Av. Dolores 320', 'Arequipa', '054425874');
 
 INSERT INTO carro (placa, marca, modelo, estado, color, anio, capacidad, kilometraje, categoria_id, sucursal_id)--Insert para la tabla carro respetando los datos solicitados en la tabla
 VALUES
