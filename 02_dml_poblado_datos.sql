@@ -1,3 +1,14 @@
+INSERT INTO categoria (categoria_id, nombre, descripcion, tarifa_diaria)
+VALUES
+(1, 'Economico', 'Auto compacto ideal para ciudad', 80.00),
+(2, 'Sedan', 'Auto confortable para viajes y familia', 120.00),
+(3, 'SUV', 'Camioneta amplia todo terreno', 180.00);
+
+INSERT INTO seguro (seguro_id, nombre, cobertura, costo_diario)
+VALUES
+(1, 'Cobertura Total', 'Todo riesgo contra choques y robo', 25.00),
+(2, 'Terceros', 'Responsabilidad civil basica', 12.00);
+
 INSERT INTO sucursal (sucursal_id, nombre, direccion, ciudad, telefono) -- Insert para la tabla sucursal respetando los datos solicitados en la tabla
 VALUES
 (1, 'Sede Cercado', 'Av. Ejercito 105', 'Arequipa', '054214589'),
